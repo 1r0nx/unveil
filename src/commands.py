@@ -4,7 +4,12 @@ import subprocess
 from datetime import datetime
 from types import SimpleNamespace
 
-import magic
+try:
+    import magic
+except ImportError:
+    raise SystemExit(
+        "unveil: python-magic is missing (pip install python-magic; it also needs libmagic)"
+    )
 
 report_file = "unveil.txt"
 

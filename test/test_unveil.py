@@ -15,7 +15,11 @@ import pytest
 HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
 
-pytest.importorskip("magic")  # unveil cannot run at all without libmagic
+try:
+    import magic  # noqa: F401  unveil cannot run at all without libmagic
+except ImportError:
+    # Fail loudly instead of silently skipping the whole suite.
+    pytest.fail("python-magic is missing: pip install python-magic (needs libmagic)", pytrace=False)
 import commands as c  # noqa: E402
 import unveil  # noqa: E402
 
