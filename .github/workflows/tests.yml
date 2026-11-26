@@ -6,8 +6,11 @@ on:
 
 jobs:
   pytest:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest is Ubuntu 26.04, which has no prebuilt Python 3.8
+    # ("Set up Python 3.8" fails before any test runs). 22.04 ships 3.8.18.
+    runs-on: ubuntu-22.04
     strategy:
+      fail-fast: false  # keep the other Python versions running
       matrix:
         python-version: ["3.8", "3.11", "3.12"]
     steps:
